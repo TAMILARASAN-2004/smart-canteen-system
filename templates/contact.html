@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><title>Student Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">College Canteen</div><nav>
+<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('menu') }}">Menu</a>
+<a href="{{ url_for('my_orders') }}">My Orders</a></nav></header>
+<main class="contact form-container"><h1>Student Details</h1>
+<p>Enter your student details below.</p>
+{% if submitted %}<p class="success-message">Your student details were received.</p>{% endif %}
+<form method="POST">
+<label for="name">Name</label>
+<input id="name" type="text" name="name" placeholder="Enter your full name" value="{{ request.form.get('name', '') }}" required>
+
+<label for="department">Department</label>
+<select id="department" name="department" required>
+<option value="" disabled selected>Select your department</option>
+<option value="MCA" {% if request.form.get('department') == 'MCA' %}selected{% endif %}>MCA</option>
+<option value="MBA" {% if request.form.get('department') == 'MBA' %}selected{% endif %}>MBA</option>
+<option value="CSC" {% if request.form.get('department') == 'CSC' %}selected{% endif %}>CSC</option>
+<option value="EEE" {% if request.form.get('department') == 'EEE' %}selected{% endif %}>EEE</option>
+<option value="IT" {% if request.form.get('department') == 'IT' %}selected{% endif %}>IT</option>
+<option value="AIML" {% if request.form.get('department') == 'AIML' %}selected{% endif %}>AIML</option>
+</select>
+
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" name="phone" placeholder="Enter your phone number" value="{{ request.form.get('phone', '') }}" required>
+
+<label for="email">Email</label>
+<input id="email" type="email" name="email" placeholder="Enter your email address" value="{{ request.form.get('email', '') }}" required>
+
+<button type="submit">Submit Details</button>
+</form></main><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

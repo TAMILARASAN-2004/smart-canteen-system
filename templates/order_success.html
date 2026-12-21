@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">College Canteen</div>
+
+    <nav>
+        <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('menu') }}">Food Menu</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="form-container">
+
+    <h1>Order Successful!</h1>
+
+    <p>Your food order has been confirmed.</p>
+
+    <hr>
+
+    <h2>Order Number</h2>
+    <p>{{ order.order_number }}</p>
+
+    <h2>Food</h2>
+    <p>{{ order.food_name }}</p>
+
+    <h2>Quantity</h2>
+    <p>{{ order.quantity }}</p>
+
+    <h2>Total Amount</h2>
+    <p>₹{{ order.total_amount }}</p>
+
+    <h2>Payment</h2>
+    <p>{{ order.payment_status }}{% if order.payment_status == "Pending Verification" %}. Waiting for administrator verification.{% endif %}</p>
+
+    <hr>
+
+    <h2>Your OTP</h2>
+    <p>Use this OTP when collecting your food.</p>
+
+    <div style="
+        font-size: 40px;
+        font-weight: bold;
+        letter-spacing: 10px;
+        text-align: center;
+        margin: 20px 0;
+    ">
+        {{ order.otp }}
+    </div>
+
+    <p style="text-align:center;">
+        <strong>Show this OTP to the canteen administrator when collecting your food.</strong>
+    </p>
+
+    <br>
+
+    <a href="{{ url_for('my_orders') }}">
+        <button type="button">My Orders</button>
+    </a>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

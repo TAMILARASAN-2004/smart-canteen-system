@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>This week’s menu</h1><a class="button" href="{{ url_for('add_food') }}">Add special food</a>
+{% for d in weekly_menu %}<h2>{{ d.day_name }}, {{ d.date.strftime('%d %b') }}</h2>
+<table><tr><th>Food</th><th>Price</th><th>Collection</th><th>Type</th><th></th></tr>
+{% for f in d["items"] %}<tr><td>{{ f.food_name }}</td><td>{{ f.price_display }}</td><td>{{ f.collection_time_display }}</td><td>{{ f.menu_type }}</td><td>
+{% if f.menu_type != 'Regular' %}<form method="POST" action="{{ url_for('admin_delete_food', food_id=f.id) }}" onsubmit="return confirm('Delete this food?')"><button class="delete-btn">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endfor %}
+{% endblock %}

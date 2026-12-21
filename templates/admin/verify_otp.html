@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% block box %}form-container{% endblock %}
+{% block body %}
+<h1>Verify OTP</h1><form method="POST"><label>Student’s OTP</label><input name="otp" inputmode="numeric" maxlength="6" required><button type="submit">Verify</button></form>
+{% if result %}<div class="message">Verified. Hand over {{ result.quantity }} × {{ result.food_name }} to {{ result.student_email }} (₹{{ result.total_amount }}, {{ result.payment_method }}).</div>{% endif %}
+{% endblock %}

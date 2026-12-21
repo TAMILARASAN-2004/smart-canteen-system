@@ -1,0 +1,21 @@
+services:
+  db:
+    image: mysql:8.4
+    command: --default-time-zone=+05:30
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:?set in .env}
+      MYSQL_DATABASE: college_canteen
+    volumes: [dbdata:/var/lib/mysql]
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env
+    environment:
+      MYSQL_HOST: db
+    ports: ["80:8000"]
+    volumes: [images:/app/static/images]
+volumes:
+  dbdata:
+  images:

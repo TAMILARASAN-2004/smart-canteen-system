@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>Student Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">College Canteen</div><nav>
+<a href="{{ url_for('menu') }}">Food Menu</a><a href="{{ url_for('my_orders') }}">My Orders</a>
+<a href="{{ url_for('profile') }}">Profile</a><a href="{{ url_for('logout') }}">Logout</a>
+</nav></header>
+<div class="dashboard"><h1>Student Dashboard</h1><p>Welcome, {{ email }}</p>
+<div class="cards"><div class="card"><h2>Today's Food</h2><p>View today's available food.</p>
+<a class="button" href="{{ url_for('menu') }}">View Menu</a></div>
+<div class="card"><h2>My Orders</h2><p>View or cancel your orders.</p>
+<a class="button" href="{{ url_for('my_orders') }}">My Orders</a></div>
+<div class="card"><h2>Profile</h2><p>View and update your student details.</p>
+<a class="button" href="{{ url_for('profile') }}">Profile</a></div></div></div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

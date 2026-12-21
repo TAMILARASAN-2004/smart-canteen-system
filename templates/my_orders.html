@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><title>My Orders</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">College Canteen</div><nav>
+<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('menu') }}">Menu</a>
+<a href="{{ url_for('logout') }}">Logout</a></nav></header>
+<div class="page"><h1>My Orders</h1>
+{% with messages = get_flashed_messages() %}{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% endwith %}
+{% for order in orders %}<div class="order-card"><h2>{{ order.food_name }}</h2>
+<p>Order: {{ order.order_number }}</p><p>Quantity: {{ order.quantity }}</p><p>Amount: ₹{{ order.total_amount }}</p>
+<p>Order Date: <strong>{{ order.placed_at_display.date }}</strong></p>
+<p>Order Time: <strong>{{ order.placed_at_display.time }}</strong></p>
+<p>Payment: <strong>{{ order.payment_status }}</strong>{% if order.payment_method == "Online Payment" %} ({{ order.payment_reference }}){% endif %}</p>
+<p>Status: <strong>{{ order.status }}</strong></p>
+{% if order.status == "Confirmed" %}<p>OTP: <strong>{{ order.otp }}</strong></p>
+<form method="POST" action="{{ url_for('cancel_order', order_id=order.id) }}">
+<button class="cancel-button" type="submit" onclick="return confirm('Cancel this order?')">Cancel Order</button></form>{% endif %}
+{% if order.status == "Verified" %}<p>OTP Verified</p>{% endif %}</div>
+{% else %}<p>You have no orders.</p>{% endfor %}</div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

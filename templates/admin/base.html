@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Canteen Admin</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">Canteen Admin</div>{% if session.admin_id %}<nav>
+{% for e,n in [('admin_dashboard','Dashboard'),('students','Students'),('admin_menu','Menu'),('admin_orders','Orders'),('verified_orders','Collected'),('verify_otp','Verify OTP'),('admin_logout','Logout')] %}<a href="{{ url_for(e) }}">{{ n }}</a>{% endfor %}</nav>{% endif %}</header>
+<div class="{% block box %}page{% endblock %}">
+{% for m in get_flashed_messages() %}<div class="message">{{ m }}</div>{% endfor %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+{% block body %}{% endblock %}</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

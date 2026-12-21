@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Canteen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">College Canteen</div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('admin_login') }}">Admin</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content reveal-item">
+            <span class="hero-badge">Fresh meals • quick pickup</span>
+            <h1 class="floating-title">Taste campus life in every bite.</h1>
+            <p>Enjoy fresh, budget-friendly food from your college canteen — ordered in minutes and prepared with care.</p>
+            <div class="hero-actions">
+                <a class="button primary" href="{{ url_for('login') }}">Order now</a>
+                <a class="button secondary" href="{{ url_for('signup') }}">Create account</a>
+            </div>
+            <div class="mini-stats">
+                <div>
+                    <strong>1.2k+</strong>
+                    <span>Orders served</span>
+                </div>
+                <div>
+                    <strong>15 min</strong>
+                    <span>Fast pickup</span>
+                </div>
+                <div>
+                    <strong>4.9/5</strong>
+                    <span>Student rating</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal-item" aria-label="Popular canteen meals">
+            <div class="meal-showcase main-meal">
+                <span class="meal-tag">Chef's pick</span>
+                <div class="meal-meta">
+                    <strong>Paneer Bowl</strong>
+                    <span>₹149</span>
+                </div>
+            </div>
+            <div class="floating-card">
+                <span>Top pick</span>
+                <strong>Veg Biryani</strong>
+                <small>with raita</small>
+            </div>
+            <div class="floating-pill">Fresh • Daily</div>
+        </div>
+    </section>
+
+    <section class="welcome reveal-item">
+        <p class="eyebrow">Why students love us</p>
+        <h2>Good food, easier routines.</h2>
+        <p>Pre-order your favorite meals, track your orders, and enjoy a warm, hassle-free canteen experience right on campus.</p>
+    </section>
+
+    <section class="highlights">
+        <div class="feature-card reveal-item">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast ordering</h3>
+            <p>Place an order in seconds and pick it up without waiting in long queues.</p>
+        </div>
+        <div class="feature-card reveal-item">
+            <div class="feature-icon">🥗</div>
+            <h3>Fresh daily menu</h3>
+            <p>Healthy, tasty, and balanced meals prepared with quality ingredients every day.</p>
+        </div>
+        <div class="feature-card reveal-item">
+            <div class="feature-icon">💳</div>
+            <h3>Simple payment</h3>
+            <p>Order confidently with clear payment steps and easy confirmation tracking.</p>
+        </div>
+    </section>
+
+    <section class="popular-section">
+        <div class="section-header reveal-item">
+            <div>
+                <p class="eyebrow">Popular now</p>
+                <h2>Campus favorites</h2>
+            </div>
+            <a href="{{ url_for('login') }}" class="text-link">Browse menu</a>
+        </div>
+
+        <div class="meal-grid">
+            <article class="meal-card reveal-item">
+                <div class="meal-image meal-one"></div>
+                <div class="meal-info">
+                    <div>
+                        <h3>Veg Biryani</h3>
+                        <p>Fragrant rice with rich spices</p>
+                    </div>
+                    <span>₹149</span>
+                </div>
+            </article>
+
+            <article class="meal-card reveal-item">
+                <div class="meal-image meal-two"></div>
+                <div class="meal-info">
+                    <div>
+                        <h3>Paneer Wrap</h3>
+                        <p>Soft wrap with grilled veggies</p>
+                    </div>
+                    <span>₹119</span>
+                </div>
+            </article>
+
+            <article class="meal-card reveal-item">
+                <div class="meal-image meal-three"></div>
+                <div class="meal-info">
+                    <div>
+                        <h3>Fruit Salad</h3>
+                        <p>Fresh and energizing mix</p>
+                    </div>
+                    <span>₹89</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="process reveal-item">
+        <p class="eyebrow">How it works</p>
+        <h2>Order in three easy steps</h2>
+        <div class="steps">
+            <div class="step-card">
+                <span>01</span>
+                <h3>Choose meal</h3>
+                <p>Explore the daily menu and pick your preferred dish.</p>
+            </div>
+            <div class="step-card">
+                <span>02</span>
+                <h3>Confirm order</h3>
+                <p>Select quantity, place your order, and finish payment.</p>
+            </div>
+            <div class="step-card">
+                <span>03</span>
+                <h3>Pickup</h3>
+                <p>Collect your fresh meal at the canteen counter with ease.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner reveal-item">
+        <div>
+            <p class="eyebrow">Ready to eat?</p>
+            <h2>Your next satisfying meal starts here.</h2>
+        </div>
+        <a class="button primary" href="{{ url_for('login') }}">Start ordering</a>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

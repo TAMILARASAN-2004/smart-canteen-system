@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><title>Student Signup</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<div class="form-container"><h1>Student Signup</h1><p>Enter your details to create your account.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="POST"><label>Student Email</label><input type="email" name="email" placeholder="student@college.edu" required>
+<label>Phone Number</label><input type="tel" name="phone" placeholder="Enter your phone number" value="{{ request.form.get('phone', '') }}" required>
+<label>Address</label><textarea name="address" placeholder="Enter your address" required>{{ request.form.get('address', '') }}</textarea>
+<button type="submit">Continue</button></form>
+<p>Already registered? <a href="{{ url_for('login') }}">Login</a></p></div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><title>Student Profile</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">College Canteen</div><nav>
+<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('menu') }}">Menu</a>
+<a href="{{ url_for('my_orders') }}">My Orders</a><a href="{{ url_for('logout') }}">Logout</a></nav></header>
+<main class="contact form-container"><h1>Student Profile</h1>
+<p>Update your student details below.</p>
+{% if submitted %}<p class="success-message">Your profile was updated.</p>{% endif %}
+{% if error %}<p class="error-message">{{ error }}</p>{% endif %}
+<form method="POST">
+<label for="name">Name</label>
+<input id="name" type="text" name="name" placeholder="Enter your full name" value="{{ student.name or '' }}" required>
+
+<label for="department">Department</label>
+<input id="department" type="text" name="department" placeholder="Enter your department" value="{{ student.department or '' }}" required>
+
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" name="phone" placeholder="Enter your phone number" value="{{ student.phone or '' }}" required>
+
+<label for="address">Address</label>
+<textarea id="address" name="address" placeholder="Enter your address" required>{{ student.address or '' }}</textarea>
+
+<label for="email">Email</label>
+<input id="email" type="email" value="{{ student.email }}" readonly>
+
+<button type="submit">Save Profile</button>
+</form></main><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

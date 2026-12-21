@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><title>Payment</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<div class="form-container payment"><h1>Pay for your order</h1>
+<p>Food Name: {{ order.food_name }}</p>
+<p>Order Number: {{ order.order_number }}</p><p>Quantity: {{ order.quantity }}</p>
+<p class="payment-total">Total Amount: ₹{{ '%.2f'|format(order.total_amount) }}</p><h3>UPI payment request QR</h3>
+<a class="qr-link" href="{{ qr_url }}" target="_blank" rel="noopener" aria-label="Open payment QR code">
+<img src="{{ qr_url }}" class="qr" alt="UPI payment request QR"></a>
+<p>This is a UPI payment request QR for this college project running on localhost. It is only a demonstration QR for a simple college project. The app does not automatically verify whether a Google Pay or other UPI payment was completed, so this is a manual verification flow. Payment stays in <strong>Pending Verification</strong> until the administrator completes manual verification.</p>
+<form method="POST" action="{{ url_for('confirm_order') }}">
+<fieldset><legend>Choose payment method</legend>
+<label class="payment-check"><input type="radio" name="payment_method" value="online" required> Online payment</label>
+<label class="payment-check"><input type="radio" name="payment_method" value="cash" required> Cash on collection</label>
+</fieldset>
+<label for="payment_reference">UPI transaction reference</label>
+<input id="payment_reference" name="payment_reference" type="text" minlength="6" maxlength="100" placeholder="Enter the reference after making the payment">
+<p>Cash on collection orders remain unpaid until collected.</p>
+<button type="submit">Place Order</button></form>
+</div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>

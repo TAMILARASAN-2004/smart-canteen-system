@@ -1,0 +1,5 @@
+<div class="admin-order-table"><table><tr><th>Order</th><th>Student</th><th>Food</th><th>Qty</th><th>Collection</th><th>Placed</th><th>Payment</th><th>Action</th></tr>
+{% for o in orders %}<tr><td>{{ o.order_number }}</td><td>{{ o.student_email }}</td><td>{{ o.food_name }}</td><td>{{ o.quantity }}</td><td>{{ o.food_date }} {{ o.collection_time_display }}</td><td>{{ o.placed_at_display.date }} {{ o.placed_at_display.time }}</td>
+<td>{% for line in o.payment_display.split('<br>') %}{{ line }}<br>{% endfor %}</td><td>
+{% if o.payment_status == 'Pending Verification' %}<form method="POST" action="{{ url_for('verify_payment', order_id=o.id) }}"><button type="submit">Verify payment</button></form>{% else %}{{ o.status }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="empty-state">No orders here yet.</td></tr>{% endfor %}</table></div>

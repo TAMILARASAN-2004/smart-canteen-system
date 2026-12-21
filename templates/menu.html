@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Weekly Food Menu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><div class="logo">College Canteen</div><nav>
+<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('my_orders') }}">My Orders</a>
+<a href="{{ url_for('logout') }}">Logout</a></nav></header>
+<main class="page menu-page"><div class="menu-heading"><div><p class="eyebrow">Freshly prepared</p><h1>{{ weekly_menu[0].day_name }} Food Menu</h1></div><span class="today-pill">{{ weekly_menu[0].date.strftime('%d %b') }}</span></div>
+<p class="menu-intro">Only today’s dishes are shown. Come back on the next serving day for the next menu.</p>
+{% with messages = get_flashed_messages() %}{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% endwith %}
+<div class="weekly-menu">{% for day in weekly_menu %}<section class="day-menu{% if day.is_today %} today-menu{% endif %}">
+<div class="day-heading"><div><p class="day-label">{{ day.day_name }}</p><h2>{{ day.date.strftime('%d %B') }}</h2></div>{% if day.is_today %}<span class="today-label">Available today</span>{% endif %}</div>
+{% for meal in day["meal_menus"] %}<div class="meal-menu-section"><div class="day-heading"><div><p class="day-label">{{ meal.name }}</p><h2>Collection at {{ meal.collection_time }}</h2></div></div>
+<div class="food-grid">{% for food in meal["items"] %}<article class="food-card">
+<img class="food-image" src="{{ food.image_url }}" alt="{{ food.food_name }}" loading="lazy">
+<div class="food-card-content">
+<h2>{{ food.food_name }}</h2><h3>{{ food.price_display }}</h3>
+<p>Available</p><p>Collection: {{ food.collection_time_display }}</p><p>Order by: {{ food.order_cutoff_display }}</p><p class="order-countdown" data-cutoff="{{ food.order_cutoff_iso }}">Calculating order time...</p>
+{% if food.is_today and food.can_order %}
+<form method="POST" action="{{ url_for('place_order', food_id=food.id) }}">
+<label>Quantity</label><select name="quantity"><option value="1">1</option><option value="2">2</option></select>
+<button type="submit">Order Food</button></form>
+{% elif food.is_today %}<span class="coming-soon">{{ food.order_cutoff_message }}</span>{% else %}<span class="coming-soon">Ordering opens on this day</span>{% endif %}</div></article>{% else %}<p class="empty-day">No {{ meal.name|lower }} items planned.</p>{% endfor %}</div></div>{% endfor %}</section>{% endfor %}</div></main><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>
+

@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h1>Students</h1><a class="button" href="{{ url_for('add_student') }}">Add student</a>
+<table><tr><th>Email</th><th>Name</th><th>Department</th><th>Phone</th><th>Address</th><th>Signed up</th></tr>
+{% for s in students %}<tr><td>{{ s.email }}</td><td>{{ s.name or '-' }}</td><td>{{ s.department or '-' }}</td><td>{{ s.phone or '-' }}</td><td>{{ s.address or '-' }}</td><td>{{ 'Yes' if s.password else 'No' }}</td></tr>{% endfor %}</table>
+{% endblock %}

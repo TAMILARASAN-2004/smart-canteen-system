@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><title>Student Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<div class="form-container"><h1>Student Login</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="POST"><label>Email</label><input type="email" name="email" required>
+<label>Password</label><input type="password" name="password" required>
+<button type="submit">Login</button></form>
+<p>First time? <a href="{{ url_for('signup') }}">Sign Up</a></p></div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>
